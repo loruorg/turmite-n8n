@@ -170,11 +170,9 @@ async function testPartlyPaid() {
 	await testbed('pay', orderId, 'btc', '0.5');
 	await until('finished', async () => (await events(all, orderId)).includes('payment.finished'));
 	const items = await of(all, orderId);
-	assert.deepEqual(items.map(({ event }) => event).sort(), [
-		'payment.finished',
-		'payment.partially_paid',
-		'payment.waiting',
-	]);
+	// The test pays at once, so `waiting` can arrive after a newer status and start nothing.
+	const changes = items.map(({ event }) => event).filter((event) => event !== 'payment.waiting');
+	assert.deepEqual(changes, ['payment.partially_paid', 'payment.finished']);
 	assert.ok(items.every((item) => item.fee && typeof item.payment_id === 'string'));
 	console.log('ok: half paid, then the rest');
 }
