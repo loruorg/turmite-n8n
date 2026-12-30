@@ -47,10 +47,7 @@ export async function connect(url) {
 		const connections = Object.fromEntries(
 			all
 				.slice(1)
-				.map((node, i) => [
-					all[i].name,
-					{ main: [[{ node: node.name, type: 'main', index: 0 }]] },
-				]),
+				.map((node, i) => [all[i].name, { main: [[{ node: node.name, type: 'main', index: 0 }]] }]),
 		);
 		const settings = { executionOrder: 'v1', saveDataSuccessExecution: 'all' };
 		const { id, versionId } = await call('POST', '/workflows', {

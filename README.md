@@ -54,7 +54,7 @@ Turmite can send events in two ways. Each has its own secret.
 1. Add the trigger to a workflow and select the events.
 2. Copy its **production URL** to one of the two places.
 3. Save the secret in a **Turmite Webhook API** credential.
-4. Activate the workflow. For an endpoint, select the event **Test Event** and click **Send test** in Turmite.
+4. Publish the workflow (n8n 1: turn on **Active**). For an endpoint, select the event **Test Event** and click **Send test** in Turmite.
 
 | Event | Meaning |
 | --- | --- |
