@@ -1,0 +1,11 @@
+{
+	"node": "n8n-nodes-turmite.turmiteTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting"],
+	"alias": ["crypto", "bitcoin", "monero", "usdt", "usdc", "webhook", "ipn"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://turmite.com/docs/webhooks/#the-secrets" }],
+		"primaryDocumentation": [{ "url": "https://turmite.com/docs/n8n/" }]
+	}
+}

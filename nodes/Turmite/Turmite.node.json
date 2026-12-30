@@ -1,0 +1,11 @@
+{
+	"node": "n8n-nodes-turmite.turmite",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting"],
+	"alias": ["crypto", "bitcoin", "monero", "usdt", "usdc", "invoice", "payment gateway"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://turmite.com/docs/merchant-api/#authentication" }],
+		"primaryDocumentation": [{ "url": "https://turmite.com/docs/n8n/" }]
+	}
+}

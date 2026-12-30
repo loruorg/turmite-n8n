@@ -1,0 +1,71 @@
+{
+	"name": "n8n-nodes-turmite",
+	"version": "1.0.0",
+	"description": "n8n nodes for Turmite, the self-hosted crypto payment gateway: create invoices and payments in Bitcoin, Monero, USDT, USDC and other coins, and start a workflow when a payment or a payout changes",
+	"license": "MIT",
+	"homepage": "https://turmite.com/docs/n8n/",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"turmite",
+		"crypto-payments",
+		"payment-gateway",
+		"self-hosted",
+		"invoice",
+		"bitcoin",
+		"monero",
+		"ethereum",
+		"usdt",
+		"usdc",
+		"stablecoin",
+		"webhook"
+	],
+	"author": {
+		"name": "Turmite",
+		"email": "contact@turmite.com",
+		"url": "https://turmite.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/loruorg/turmite-n8n.git"
+	},
+	"bugs": {
+		"url": "https://github.com/loruorg/turmite-n8n/issues",
+		"email": "contact@turmite.com"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"lint": "n8n-node lint",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/*.test.mts"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/TurmiteApi.credentials.js",
+			"dist/credentials/TurmiteWebhookApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Turmite/Turmite.node.js",
+			"dist/nodes/TurmiteTrigger/TurmiteTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.4",
+		"@types/node": "^22.0.0",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
