@@ -18,7 +18,8 @@ const exec = promisify(execFile);
 const testbed = async (...args) => JSON.parse((await exec(TURMITE_PAY, args)).stdout);
 const n8n = await connect(url);
 
-const api = { url: TURMITE_URL, apiKey: TURMITE_API_KEY };
+// In the n8n container, localhost can be the IPv6 address, where the test server does not listen.
+const api = { url: TURMITE_URL.replace('//localhost', '//127.0.0.1'), apiKey: TURMITE_API_KEY };
 const apiCredential = await n8n.credential('turmiteApi', api);
 const hook = { signingSecret: TURMITE_IPN_SECRET };
 const hookCredential = await n8n.credential('turmiteWebhookApi', hook);
@@ -34,7 +35,7 @@ async function testCredentials() {
 		return result.message;
 	};
 	await check('OK', {});
-	await check('OK', { url: ` ${TURMITE_URL}/ ` });
+	await check('OK', { url: ` ${api.url}/ ` });
 	await check('Error', { apiKey: 'tm_wrong' });
 	assert.match(await check('Error', { url }), /no Turmite server/);
 	const checkSecret = async (signingSecret) =>

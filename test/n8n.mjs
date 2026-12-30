@@ -36,39 +36,48 @@ export async function connect(url) {
 	const isNew = await call('POST', '/owner/setup', { ...OWNER, ...names }, { allowFailure: true });
 	if (!isNew) await call('POST', '/login', { ...OWNER, emailOrLdapLoginId: OWNER.email });
 
+	/** Imports a workflow of nodes in a row, and activates it. */
+	async function activate(name, nodes) {
+		const all = nodes.map((node, i) => ({
+			id: randomUUID(),
+			position: [220 * i, 0],
+			parameters: {},
+			...node,
+		}));
+		const connections = Object.fromEntries(
+			all
+				.slice(1)
+				.map((node, i) => [
+					all[i].name,
+					{ main: [[{ node: node.name, type: 'main', index: 0 }]] },
+				]),
+		);
+		const settings = { executionOrder: 'v1', saveDataSuccessExecution: 'all' };
+		const { id, versionId } = await call('POST', '/workflows', {
+			name,
+			nodes: all,
+			connections,
+			settings,
+			active: false,
+		});
+		// n8n 1 has no activate request.
+		(await call('POST', `/workflows/${id}/activate`, { versionId }, { allowFailure: true })) ??
+			(await call('PATCH', `/workflows/${id}`, { active: true, versionId }));
+		return id;
+	}
+
+	let queue = Promise.resolve();
+
 	return {
 		call,
 		credential: (type, data) => call('POST', '/credentials', { name: type, type, data }),
 		testCredential: (id, type, data) =>
 			call('POST', '/credentials/test', { credentials: { id, name: type, type, data } }),
-		/** Imports a workflow of nodes in a row, and activates it. */
-		async activate(name, nodes) {
-			const all = nodes.map((node, i) => ({
-				id: randomUUID(),
-				position: [220 * i, 0],
-				parameters: {},
-				...node,
-			}));
-			const connections = Object.fromEntries(
-				all
-					.slice(1)
-					.map((node, i) => [
-						all[i].name,
-						{ main: [[{ node: node.name, type: 'main', index: 0 }]] },
-					]),
-			);
-			const settings = { executionOrder: 'v1', saveDataSuccessExecution: 'all' };
-			const { id, versionId } = await call('POST', '/workflows', {
-				name,
-				nodes: all,
-				connections,
-				settings,
-				active: false,
-			});
-			// n8n 1 has no activate request.
-			(await call('POST', `/workflows/${id}/activate`, { versionId }, { allowFailure: true })) ??
-				(await call('PATCH', `/workflows/${id}`, { active: true, versionId }));
-			return id;
+		/** One workflow at a time, because n8n 1 mixes parallel transactions of SQLite. */
+		activate(...args) {
+			const result = queue.then(() => activate(...args));
+			queue = result.catch(() => {});
+			return result;
 		},
 		/** The finished executions of a workflow with the output of a node, oldest first. */
 		async executions(workflowId, node) {

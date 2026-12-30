@@ -12,7 +12,7 @@ import {
 
 import { toPayment, toPayout } from '../Turmite/objects';
 import { readEvent, type TurmiteEvent } from './event';
-import { isChange, type History } from './history';
+import { isChange, type SavedHistory } from './history';
 import { isSignatureValid } from './signature';
 
 export class TurmiteTrigger implements INodeType {
@@ -219,9 +219,12 @@ function shouldStart(context: IWebhookFunctions, event: TurmiteEvent): boolean {
 	const isEditor = context.getMode() === 'manual';
 	const isTest = event.name === 'test';
 	if (isEditor && isTest) return true;
-	const isNew =
-		isEditor || isTest || isChange(context.getWorkflowStaticData('node') as History, event);
-	return isNew && (context.getNodeParameter('events') as string[]).includes(event.name);
+	const isSelected = (context.getNodeParameter('events') as string[]).includes(event.name);
+	if (isEditor || isTest) return isSelected;
+	// Each event is recorded, also one that is not selected.
+	const nodeId = `${context.getWorkflow().id}:${context.getNode().id}`;
+	const saved = context.getWorkflowStaticData('node') as SavedHistory;
+	return isChange(nodeId, saved, event) && isSelected;
 }
 
 function toOutput({ name, data }: TurmiteEvent, simplify: boolean): IDataObject {
