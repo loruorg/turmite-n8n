@@ -91,6 +91,6 @@ Turmite has a [demo mode](https://turmite.com/docs/quick-start/) with simulated 
 
 ## Help
 
-The [n8n guide on turmite.com](https://turmite.com/docs/n8n/) has all fields and a list of problems. Open an [issue](https://github.com/loruorg/turmite-n8n/issues) or write to contact@turmite.com. The source of Turmite is at https://github.com/loruorg/turmite.
+The [n8n guide on turmite.com](https://turmite.com/docs/n8n/) has all fields and a list of problems. Open an [issue](https://github.com/turmitehq/turmite-n8n/issues) or write to contact@turmite.com. The source of Turmite is at https://github.com/turmitehq/turmite.
 
 [MIT license](LICENSE)
