@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-turmite",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "n8n nodes for Turmite, the self-hosted crypto payment gateway: create invoices and payments in Bitcoin, Monero, USDT, USDC and other coins, and start a workflow when a payment or a payout changes",
 	"license": "MIT",
 	"homepage": "https://turmite.com/docs/n8n/",
